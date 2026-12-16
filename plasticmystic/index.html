@@ -1,0 +1,585 @@
+---
+# Jekyll front matter: tells GitHub Pages to process this file, which
+# strips every comment block (your notes) out of the published page.
+# Keep this block at the very top of the file.
+---
+<!DOCTYPE html>
+{% comment %} =====================================================================
+     [BAND NAME] — BOOKING KIT (live-first EPK)
+     Built Dec 2026 from the Breigh EPK template, re-aimed at talent
+     buyers, promoters and agents instead of brands/press.
+     Lives at: https://nomehousestudios.org/<repo-name>/  (GitHub Pages
+     project repo). Repo name = URL path, so name the repo what you want
+     in the URL (e.g. the band's name, lowercase, hyphens).
+
+     READ ME FIRST
+     =====================================================================
+     WHO THIS PAGE IS FOR: a talent buyer or agent who clicked a pitch
+     email on their phone, between soundcheck and doors. They decide in
+     about a minute, in this order: (1) can this band hold a room (live
+     video), (2) will they bring people (draw by city), (3) do they fit
+     my bill (sound + comparable bands), (4) are they easy to work with
+     (set lengths, backline, stage plot, one contact). The sections below
+     are in that order on purpose. Don't move the bio above the video.
+
+     FILLING IT IN: every placeholder is wrapped in <span class="fill">
+     and shows up HIGHLIGHTED YELLOW on the page, so nothing unfinished
+     can ship by accident. When you fill one in, delete the
+     <span class="fill"> and its </span>. Before publishing, search this
+     file for  class="fill"  — zero results = ready.
+
+     HONEST NUMBERS ONLY. A buyer would rather see "draws 40" than guess,
+     and a number that turns out inflated ends the relationship. Say how
+     each count was made (hard tickets / door count / venue report).
+
+     REPO LAYOUT (create these next to this file):
+        index.html
+        assets/photos/          web-sized photos (~1600px, under 400KB)
+        assets/photos/full/     full-res originals, same filenames
+        assets/video/           ONLY if you self-host clips (Option C)
+        assets/stage-plot.pdf   stage plot + input list
+        assets/tech-rider.pdf   (optional) one-page tech rider
+
+     PATHS: keep every link to your own files RELATIVE ("assets/...", no
+     leading slash). The page lives in a sub-path, so "/assets/..." would
+     point at the root site and 404.
+
+     SECURITY GROUND RULES (same as Breigh's page):
+       - No third-party <script> tags. This page has no JavaScript at all.
+       - Only embed iframes from official players, always https://:
+         youtube-nocookie.com, drive.google.com (/preview links only),
+         bandcamp.com, open.spotify.com, w.soundcloud.com.
+       - No forms. Contact is a mailto: link.
+       - Everything in the repo is PUBLIC: no phone numbers, home
+         addresses, fee history, contracts, or members' legal names
+         unless the band wants them public.
+
+     VIDEO — YOUTUBE FIRST, GOOGLE DRIVE AS ON-PAGE BACKUP
+     Each clip plays from an UNLISTED YouTube video (privacy-enhanced
+     youtube-nocookie.com player). Under it is a small switch:
+     "Video not playing? Switch to backup player" — tapping it swaps in
+     the SAME clip from Google Drive, in the same spot, no new page, no
+     download. Tapping again goes back to YouTube. Pure CSS, no script.
+     Each clip's switch works on its own.
+
+     PER CLIP YOU NEED TWO IDs:
+       YouTube VIDEO_ID: from the share link youtu.be/VIDEO_ID
+         (or the part after watch?v= ). Upload as Unlisted.
+       Drive FILE_ID: upload the same clip to Drive, Share -> General
+         access "Anyone with the link", role Viewer. The ID is the long
+         string between /d/ and /view in the share link.
+     Test both players while SIGNED OUT of Google (private window):
+     sharing mistakes are invisible when you're signed in.
+
+     GOING PUBLIC LATER: when the band's channel is ready, change each
+     video from Unlisted to Public in YouTube Studio. The video ID stays
+     the same, so this page keeps working with no edits.
+
+     NOTE: the browser may quietly preload the hidden Drive player in the
+     background. It won't play unless someone switches to it.
+
+     (Self-hosting MP4s in this repo is also possible — GitHub blocks
+     files over 100 MiB, Pages sites max out at 1 GB, soft 100 GB/month
+     bandwidth — but it isn't set up here.)
+
+     PHONE VIDEO IS FINE. A well-shot phone video of a packed room beats a
+     polished music video with no crowd. Pick full songs, start the clip
+     at the downbeat (not three minutes of tuning), and make sure the
+     crowd is visible. Vertical clips: add "vertical" to both players in that clip.
+
+     DESIGN SYSTEM — same "isolation" rule as Breigh's page: ONE accent
+     color doing all the attention work. This skin is photocopy-zine:
+     near-black ink on newsprint, one urgent red, hard corners
+     (--frame-radius: 0), heavy condensed headlines, and a faint
+     xerox grain (the one flourish — so rounded corners were removed to
+     pay for it). To re-skin: change --accent, or flip to the dark knob
+     noted in :root. Don't add gradients, shadows or a second accent.
+     ===================================================================== {% endcomment %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[BAND NAME] — Booking Kit | Post-Punk, Denver, CO</title>
+  <meta name="description" content="Booking kit for [BAND NAME] — angular post-punk from Denver, CO. Live video, draw by city, show history, set lengths, stage plot and booking contact." />
+  {% comment %} Not built to rank on Google. If you'd rather only people with the
+       link find it, uncomment: {% endcomment %}
+  {% comment %} <meta name="robots" content="noindex" /> {% endcomment %}
+
+  {% comment %} FONT: Archivo, one variable family (weight 100–900, width 62–125).
+       Weight does the hierarchy (400 body / 600 labels / 900 display);
+       the width axis gives the condensed, angular headline. {% endcomment %}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" />
+
+  <style>
+    {% comment %} ==================================================================
+       DESIGN TOKENS
+       ================================================================== {% endcomment %}
+    :root {
+      --paper:        #ECEAE4;  {% comment %} newsprint / photocopy paper            {% endcomment %}
+      --paper-deep:   #DFDCD4;  {% comment %} photo band — a step darker             {% endcomment %}
+      --ink:          #141414;  {% comment %} toner black                            {% endcomment %}
+      --ink-soft:     #4A4944;  {% comment %} secondary text                         {% endcomment %}
+      --line:         #141414;  {% comment %} rules are full-strength ink, zine-style {% endcomment %}
+      --hair:         #BDBAB2;  {% comment %} light hairlines inside tables          {% endcomment %}
+      --accent:       #A3211A;  {% comment %} THE one color: urgent red              {% endcomment %}
+      --accent-soft:  #F0D9D5;
+      {% comment %} DARK KNOB (if the band's world is darker): --paper #151514;
+         --paper-deep #1F1F1D; --ink #E9E7E1; --ink-soft #A9A79F;
+         --line #E9E7E1; --hair #3A3936; --accent #D9534A (softened). {% endcomment %}
+      --font: 'Archivo', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+      --frame-radius: 0;        {% comment %} hard corners = angular art-punk         {% endcomment %}
+      --gap:    28px;
+      --stanza: 84px;
+      --measure: 62ch;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      background-color: var(--paper);
+      {% comment %} Xerox grain: an inline SVG noise tile, no external file. Delete
+         this background-image line to remove it. {% endcomment %}
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 17px; font-weight: 400; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration-thickness: 1px;
+        text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    {% comment %} Placeholder highlighter — remove each span as you fill it in. {% endcomment %}
+    .fill { background: #FFE14D; color: #141414; padding: 0 3px; }
+
+    {% comment %} TOP BAR {% endcomment %}
+    .topbar {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 16px; flex-wrap: wrap;
+      max-width: 980px; margin: 0 auto; padding: 18px 24px;
+      border-bottom: 3px solid var(--line);
+      font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .topbar .wordmark { font-weight: 600; }
+    .topbar a { font-weight: 600; text-transform: none; letter-spacing: 0.02em; }
+
+    main { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+    {% comment %} HERO {% endcomment %}
+    .hero { padding: 56px 0 0; }
+    .eyebrow {
+      font-size: 0.74rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(3.2rem, 13vw, 8rem);
+      font-weight: 900; line-height: 0.88; letter-spacing: -0.01em;
+      text-transform: uppercase;
+      font-stretch: 68%; font-variation-settings: 'wdth' 68;
+      max-width: 12ch; overflow-wrap: break-word;
+    }
+    .hero .oneliner {
+      margin-top: 22px; max-width: var(--measure);
+      font-size: 1.2rem; line-height: 1.5;
+    }
+    .fans-of { margin-top: 10px; color: var(--ink-soft); max-width: var(--measure); }
+    .fans-of b { font-weight: 600; color: var(--ink); }
+
+    {% comment %} QUICK FACTS — the "is this a fit" strip a buyer reads first {% endcomment %}
+    .quick {
+      display: grid; gap: 0; margin-top: 34px;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      border-top: 3px solid var(--line); border-bottom: 3px solid var(--line);
+    }
+    .quick div { padding: 14px 16px 14px 0; }
+    .quick dt { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--ink-soft); }
+    .quick dd { font-weight: 700; font-size: 1.05rem; line-height: 1.3;
+      margin-top: 4px; }
+
+    {% comment %} SECTION MARKERS {% endcomment %}
+    section { padding-top: var(--stanza); }
+    .marker {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent);
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: var(--gap);
+    }
+    .marker::before { content: ''; width: 30px; height: 4px;
+      background: var(--accent); flex-shrink: 0; }
+    .body-copy { max-width: var(--measure); }
+    .body-copy + .body-copy { margin-top: 14px; }
+    .note { font-size: 0.85rem; color: var(--ink-soft); margin-top: 14px;
+      max-width: var(--measure); }
+
+    {% comment %} LIVE VIDEO {% endcomment %}
+    .clip + .clip { margin-top: 40px; }
+    .clip-label { font-weight: 700; font-size: 1.02rem; }
+    .clip-meta { font-size: 0.85rem; color: var(--ink-soft); margin: 2px 0 12px; }
+    .video-frame { position: relative; aspect-ratio: 16 / 9; max-width: 720px;
+      background: var(--ink); border-radius: var(--frame-radius); overflow: hidden; }
+    .video-frame.vertical { aspect-ratio: 9 / 16; max-width: 340px; }
+    .video-frame iframe, .video-frame video { position: absolute; inset: 0;
+      width: 100%; height: 100%; border: 0; object-fit: contain; }
+
+    {% comment %} PLAYER SWITCH (YouTube <-> Drive backup), CSS only.
+       The checkbox is visually hidden but still keyboard-focusable. {% endcomment %}
+    .swap { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .players .backup { display: none; }
+    .swap:checked ~ .players .primary { display: none; }
+    .swap:checked ~ .players .backup { display: block; }
+    .switch { display: inline-block; margin-top: 10px; font-size: 0.82rem;
+      color: var(--ink-soft); cursor: pointer; text-decoration: underline;
+      text-underline-offset: 3px; }
+    .switch:hover { color: var(--accent); }
+    .swap:focus-visible ~ .switch { outline: 2px solid var(--accent);
+      outline-offset: 3px; }
+    .switch .back { display: none; }
+    .swap:checked ~ .switch .fwd { display: none; }
+    .swap:checked ~ .switch .back { display: inline; }
+
+    {% comment %} TABLES (draw + show history) {% endcomment %}
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; max-width: 820px;
+      font-size: 0.95rem; }
+    th { text-align: left; font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft);
+      padding: 0 16px 8px 0; border-bottom: 3px solid var(--line); }
+    td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--hair);
+      vertical-align: top; }
+    td.num { font-weight: 800; font-size: 1.15rem; white-space: nowrap; }
+    .billing { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; border: 1.5px solid currentColor;
+      padding: 1px 6px; white-space: nowrap; }
+    .billing.support { color: var(--accent); }
+    .shared { margin-top: 22px; max-width: var(--measure); }
+    .shared b { font-weight: 700; }
+
+    {% comment %} LISTEN {% endcomment %}
+    .track + .track { margin-top: 20px; }
+    .track-label { font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 8px; }
+    .player { display: block; border: 0; width: 100%; max-width: 720px; }
+
+    {% comment %} SPEC SHEET (for buyers / production) {% endcomment %}
+    .spec { display: grid; gap: 0 var(--gap); max-width: 820px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .spec div { padding: 12px 0; border-bottom: 1px solid var(--hair); }
+    .spec dt { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--ink-soft); }
+    .spec dd { margin-top: 3px; }
+    .doc-links { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .link-card { display: inline-block; padding: 12px 20px;
+      border: 2px solid var(--ink); color: var(--ink); font-weight: 700;
+      text-decoration: none; text-transform: uppercase; letter-spacing: 0.06em;
+      font-size: 0.85rem; }
+    .link-card:hover { background: var(--ink); color: var(--paper); }
+
+    {% comment %} PHOTO BAND {% endcomment %}
+    section.band { background: var(--paper-deep);
+      margin: var(--stanza) -24px 0; padding: 52px 24px 60px;
+      border-top: 3px solid var(--line); border-bottom: 3px solid var(--line); }
+    .photo-grid { display: grid; gap: var(--gap);
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+    .photo-grid img { width: 100%; object-fit: cover;
+      border-radius: var(--frame-radius); filter: grayscale(0.15) contrast(1.05); }
+    figcaption { font-size: 0.8rem; color: var(--ink-soft); margin-top: 8px;
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .dl { font-weight: 700; white-space: nowrap; }
+
+    {% comment %} CONTACT + FOOTER {% endcomment %}
+    .contact { padding-bottom: 20px; }
+    .contact-email { display: inline-block; font-size: clamp(1.3rem, 4vw, 2.2rem);
+      font-weight: 900; letter-spacing: -0.01em; margin-top: 4px;
+      word-break: break-all; }
+    .contact-name { display: block; color: var(--ink-soft); margin-top: 10px;
+      font-size: 0.92rem; }
+    .socials { margin-top: 16px; font-size: 0.9rem; }
+    footer { max-width: 980px; margin: var(--stanza) auto 0; padding: 22px 24px 44px;
+      border-top: 3px solid var(--line); font-size: 0.78rem; color: var(--ink-soft);
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 640px) {
+      :root { --stanza: 60px; }
+      .hero { padding-top: 40px; }
+      td, th { padding-right: 10px; }
+      {% comment %} tables scroll sideways on phones instead of crushing columns {% endcomment %}
+      table { min-width: 540px; }
+    }
+    @media print {
+      .topbar, .band, iframe, .video-frame { display: none; }
+      body { background: #fff; color: #000; }
+      .fill { background: none; }
+      section { padding-top: 24px; }
+    }
+  </style>
+</head>
+
+<body>
+
+{% comment %} Booking contact visible from the first second. {% endcomment %}
+<div class="topbar">
+  <span class="wordmark"><span class="fill">[BAND NAME]</span> &mdash; booking kit</span>
+  <a href="mailto:deshawn@nomehousestudios.org"><span class="fill">deshawn@nomehousestudios.org</span></a>
+</div>
+
+<main>
+
+  {% comment %} ============================================================
+       HERO (required)
+       Who, what it sounds like, and who it fits with — in one glance.
+       "For fans of" names should be bands a buyer in this lane would
+       book: one or two levels above the band, not stadium acts.
+       ============================================================ {% endcomment %}
+  <header class="hero">
+    <p class="eyebrow">Booking kit &mdash; <span class="fill">angular art-punk / noise-leaning post-punk</span> &mdash; Denver, CO</p>
+    <h1><span class="fill">[BAND NAME]</span></h1>
+    <p class="oneliner"><span class="fill">One sentence on what a show feels like, under 25 words, in the band's own voice. Use their real in-jokes here, not marketing copy.</span></p>
+    <p class="fans-of"><b>For fans of</b> <span class="fill">[Band A], [Band B], [Band C]</span></p>
+
+    {% comment %} QUICK FACTS: the four things that decide "is this a fit for my
+         bill" before anyone presses play. Keep it to 4–5 cells. {% endcomment %}
+    <dl class="quick">
+      <div><dt>Home base</dt><dd>Denver, CO</dd></div>
+      <div><dt>Denver draw</dt><dd><span class="fill">75–200</span></dd></div>
+      <div><dt>Set lengths</dt><dd><span class="fill">25 / 35 / 45 min</span></dd></div>
+      <div><dt>Lineup</dt><dd><span class="fill">4-piece</span></dd></div>
+      <div><dt>Available for</dt><dd><span class="fill">Support &amp; headline, regional + national</span></dd></div>
+    </dl>
+  </header>
+
+  {% comment %} ============================================================
+       LIVE (required — always FIRST after the hero)
+       This is the whole decision for a buyer: can they hold a room?
+       1 featured clip + up to 2 more. Each clip: full song, crowd
+       visible, starts on the music. Label every clip with venue,
+       city, date, and roughly how many people were there.
+
+       Each clip: YouTube plays first; the switch under it swaps to the
+       Drive copy of the same clip. Vertical clip? Add "vertical" to
+       BOTH video-frame classes in that clip.
+       ============================================================ {% endcomment %}
+  <section id="live">
+    <p class="marker">Live</p>
+
+    {% comment %} ---------- CLIP 1 (featured) ---------- {% endcomment %}
+    <div class="clip">
+      <p class="clip-label"><span class="fill">"Song Title"</span></p>
+      <p class="clip-meta"><span class="fill">Venue, City — Month YYYY — approx. ___ people</span></p>
+      <input type="checkbox" id="c1" class="swap" />
+      <div class="players">
+        {% comment %} PRIMARY: unlisted YouTube. Replace YT_VIDEO_ID. {% endcomment %}
+        <div class="video-frame primary">
+          <iframe src="https://www.youtube-nocookie.com/embed/YT_VIDEO_ID?rel=0"
+            title="[BAND NAME] live — Song Title (YouTube)" loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="encrypted-media; picture-in-picture; fullscreen"></iframe>
+        </div>
+        {% comment %} BACKUP: same clip on Google Drive. Replace DRIVE_FILE_ID. {% endcomment %}
+        <div class="video-frame backup">
+          <iframe src="https://drive.google.com/file/d/DRIVE_FILE_ID/preview"
+            title="[BAND NAME] live — Song Title (backup player)" loading="lazy"
+            allow="autoplay; fullscreen"></iframe>
+        </div>
+      </div>
+      <label class="switch" for="c1"><span class="fwd">Video not playing? Switch to backup player</span><span class="back">Back to main player</span></label>
+    </div>
+
+    {% comment %} ---------- CLIP 2 (copy the whole <div class="clip"> to add more; change every
+         "c2" to the next number; 3 clips max)  ---------- {% endcomment %}
+    <div class="clip">
+      <p class="clip-label"><span class="fill">"Song Title"</span></p>
+      <p class="clip-meta"><span class="fill">Venue, City — Month YYYY — approx. ___ people</span></p>
+      <input type="checkbox" id="c2" class="swap" />
+      <div class="players">
+        {% comment %} PRIMARY: unlisted YouTube. Replace YT_VIDEO_ID. {% endcomment %}
+        <div class="video-frame primary">
+          <iframe src="https://www.youtube-nocookie.com/embed/YT_VIDEO_ID?rel=0"
+            title="[BAND NAME] live — Song Title (YouTube)" loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="encrypted-media; picture-in-picture; fullscreen"></iframe>
+        </div>
+        {% comment %} BACKUP: same clip on Google Drive. Replace DRIVE_FILE_ID. {% endcomment %}
+        <div class="video-frame backup">
+          <iframe src="https://drive.google.com/file/d/DRIVE_FILE_ID/preview"
+            title="[BAND NAME] live — Song Title (backup player)" loading="lazy"
+            allow="autoplay; fullscreen"></iframe>
+        </div>
+      </div>
+      <label class="switch" for="c2"><span class="fwd">Video not playing? Switch to backup player</span><span class="back">Back to main player</span></label>
+    </div>
+  </section>
+
+  {% comment %} ============================================================
+       DRAW (required)
+       The number buyers care about most. One row per city where the
+       band can honestly be counted on. "How counted" keeps you honest
+       and is what makes the numbers believable.
+       If a number stops being true, change it the same day.
+       ============================================================ {% endcomment %}
+  <section id="draw">
+    <p class="marker">Draw</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>City</th><th>Typical</th><th>Best recent</th><th>How counted</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Denver, CO</td><td class="num"><span class="fill">___</span></td>
+              <td><span class="fill">___ at Venue (cap ___), Mon YYYY</span></td>
+              <td><span class="fill">Hard tickets / door count / venue report</span></td></tr>
+          <tr><td>Santa Fe, NM</td><td class="num"><span class="fill">___</span></td>
+              <td><span class="fill">___ at Venue (cap ___), Mon YYYY</span></td>
+              <td><span class="fill">___</span></td></tr>
+          <tr><td>Boulder, CO</td><td class="num"><span class="fill">___</span></td>
+              <td><span class="fill">___ at Venue (cap ___), Mon YYYY</span></td>
+              <td><span class="fill">___</span></td></tr>
+          <tr><td>Fort Collins, CO</td><td class="num"><span class="fill">___</span></td>
+              <td><span class="fill">___ at Venue (cap ___), Mon YYYY</span></td>
+              <td><span class="fill">___</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The band promotes every show to its own list and socials. <span class="fill">Optional: mailing list size / Denver-area followers, only if accurate.</span></p>
+  </section>
+
+  {% comment %} ============================================================
+       SHOWS (required)
+       Recent and upcoming, newest first, 6–10 rows. Support slots
+       count — they prove the band fits bigger bills. Mark billing as
+       HEADLINE or SUPPORT. Upcoming shows go at the top; a stale
+       "upcoming" list makes the band look inactive.
+       ============================================================ {% endcomment %}
+  <section id="shows">
+    <p class="marker">Shows</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Venue</th><th>City</th><th>Bill</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="fill">Mon DD, YYYY</span></td><td><span class="fill">Venue</span></td>
+              <td><span class="fill">City</span></td>
+              <td><span class="billing support">Support</span> <span class="fill">w/ Headliner</span></td></tr>
+          <tr><td><span class="fill">Mon DD, YYYY</span></td><td><span class="fill">Venue</span></td>
+              <td><span class="fill">City</span></td>
+              <td><span class="billing">Headline</span></td></tr>
+          {% comment %} copy a <tr> row per show {% endcomment %}
+        </tbody>
+      </table>
+    </div>
+    <p class="shared"><b>Shared bills with:</b> <span class="fill">[Touring Band 1], [Touring Band 2], [Touring Band 3]</span></p>
+    <p class="note"><span class="fill">Optional one line: "National tours in YYYY and YYYY, all self-booked."</span></p>
+  </section>
+
+  {% comment %} ============================================================
+       LISTEN (required, but AFTER live for a booking page)
+       1–2 embeds. Bandcamp fits this scene; Spotify is fine too.
+       Get the embed code from the platform's own Share → Embed.
+       ============================================================ {% endcomment %}
+  <section id="listen">
+    <p class="marker">Listen</p>
+    <div class="track">
+      <p class="track-label"><span class="fill">Latest release — 'Title', YYYY</span></p>
+      {% comment %} Paste the Bandcamp or Spotify embed iframe here, replacing this
+           placeholder. Bandcamp: album page → Share/Embed → pick the
+           "slim" or "standard" player → copy the <iframe>. Keep
+           loading="lazy" on it. {% endcomment %}
+      <p class="fill">[Bandcamp or Spotify embed iframe]</p>
+    </div>
+  </section>
+
+  {% comment %} ============================================================
+       FOR BUYERS & PRODUCTION (required)
+       The "easy to work with" proof. Your production-manager instincts
+       are the edge here: this is the section most bands leave out.
+       ============================================================ {% endcomment %}
+  <section id="buyers">
+    <p class="marker">For buyers &amp; production</p>
+    <dl class="spec">
+      <div><dt>Lineup</dt><dd><span class="fill">Vocals/guitar, guitar, bass, drums</span></dd></div>
+      <div><dt>Set lengths</dt><dd><span class="fill">25, 35 or 45 minutes</span></dd></div>
+      <div><dt>Changeover</dt><dd><span class="fill">___ minutes, fast load-in/out</span></dd></div>
+      <div><dt>Backline</dt><dd><span class="fill">Bring own / can share drum kit shell pack / need bass cab</span></dd></div>
+      <div><dt>Inputs</dt><dd><span class="fill">___ channels (see stage plot)</span></dd></div>
+      <div><dt>Ages</dt><dd><span class="fill">All members 21+ / note any under 21</span></dd></div>
+      <div><dt>Travel</dt><dd><span class="fill">Own van; available Front Range, Southwest and national runs</span></dd></div>
+      <div><dt>Merch</dt><dd><span class="fill">Yes — own table, own card reader</span></dd></div>
+    </dl>
+    <div class="doc-links">
+      <a class="link-card" href="assets/stage-plot.pdf">Stage plot + input list (PDF)</a>
+      {% comment %} <a class="link-card" href="assets/tech-rider.pdf">Tech rider (PDF)</a> {% endcomment %}
+    </div>
+  </section>
+
+  {% comment %} ============================================================
+       BIO (required, kept short)
+       Third person so a promoter can paste it into an event listing.
+       Two short paragraphs max. Rewrite (don't append) each era.
+       ============================================================ {% endcomment %}
+  <section id="bio">
+    <p class="marker">Bio</p>
+    <p class="body-copy"><span class="fill">Paragraph 1: who they are, where they're from, what the sound is — specific, not adjectives. ~50 words.</span></p>
+    <p class="body-copy"><span class="fill">Paragraph 2: the live story — DIY national tours, the Denver scene they come from, the latest release. ~50 words.</span></p>
+  </section>
+
+  {% comment %} ============================================================
+       PRESS PHOTOS
+       Promoters need these for flyers and listings. Include at least
+       one LANDSCAPE and one PORTRAIT, plus one LIVE shot. Credit the
+       photographer in the caption. Same file rules as Breigh's page:
+       web copy in assets/photos/, full-res in assets/photos/full/.
+       ============================================================ {% endcomment %}
+  <section id="photos" class="band">
+    <p class="marker">Press photos</p>
+    <div class="photo-grid">
+      <figure>
+        <img src="assets/photos/band-landscape.jpg" alt="[BAND NAME], band photo" loading="lazy" width="1600" height="1067" />
+        <figcaption><span><span class="fill">Landscape — photo: Name</span></span><a class="dl" href="assets/photos/full/band-landscape.jpg" download>Full-res &darr;</a></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/photos/band-portrait.jpg" alt="[BAND NAME], band photo" loading="lazy" width="1067" height="1600" />
+        <figcaption><span><span class="fill">Portrait — photo: Name</span></span><a class="dl" href="assets/photos/full/band-portrait.jpg" download>Full-res &darr;</a></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/photos/band-live.jpg" alt="[BAND NAME] performing live" loading="lazy" width="1600" height="1067" />
+        <figcaption><span><span class="fill">Live at Venue — photo: Name</span></span><a class="dl" href="assets/photos/full/band-live.jpg" download>Full-res &darr;</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  {% comment %} PRESS QUOTES — add only once there are 3+ real, attributable
+       quotes (Westword, a zine, college radio all count):
+  <section id="press">
+    <p class="marker">Press</p>
+    <blockquote class="body-copy">&ldquo;Quote under 15 words.&rdquo;
+      &mdash; <b>Outlet</b></blockquote>
+  </section>
+  {% endcomment %}
+
+  {% comment %} ============================================================
+       BOOKING CONTACT (required — keep last, keep loud)
+       One contact only. If this changes, update the topbar too.
+       ============================================================ {% endcomment %}
+  <section id="contact" class="contact">
+    <p class="marker">Booking</p>
+    <a class="contact-email" href="mailto:deshawn@nomehousestudios.org"><span class="fill">deshawn@nomehousestudios.org</span></a>
+    <span class="contact-name">DeShawn Johnson — <span class="fill">Management &amp; booking</span></span>
+    <p class="socials"><span class="fill"><a href="https://www.instagram.com/" rel="noopener">Instagram</a> &middot; <a href="https://bandcamp.com/" rel="noopener">Bandcamp</a></span></p>
+  </section>
+
+</main>
+
+<footer>
+  <span><span class="fill">[BAND NAME]</span> &mdash; post-punk, Denver, CO.</span>
+  <span>Booking: <a href="mailto:deshawn@nomehousestudios.org">deshawn@nomehousestudios.org</a> &middot;
+    Updated <span class="fill">Mon YYYY</span>
+    {% comment %} Update whenever you edit — a current date tells a buyer the band is active. {% endcomment %}</span>
+</footer>
+
+</body>
+</html>
