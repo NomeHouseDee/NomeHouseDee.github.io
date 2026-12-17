@@ -224,6 +224,8 @@
     .video-frame { position: relative; aspect-ratio: 16 / 9; max-width: 720px;
       background: var(--ink); border-radius: var(--frame-radius); overflow: hidden; }
     .video-frame.vertical { aspect-ratio: 9 / 16; max-width: 340px; }
+    .video-frame.portrait { aspect-ratio: 4 / 5; max-width: 420px; }
+    .video-frame.square { aspect-ratio: 1 / 1; max-width: 460px; }
     .video-frame iframe, .video-frame video { position: absolute; inset: 0;
       width: 100%; height: 100%; border: 0; object-fit: contain; }
 
@@ -368,21 +370,21 @@
 
     {% comment %} ---------- CLIP 1 (featured) ---------- {% endcomment %}
     <div class="clip">
-      <p class="clip-label"><span class="fill">"Song Title"</span></p>
-      <p class="clip-meta"><span class="fill">Venue, City — Month YYYY — approx. ___ people</span></p>
+      <p class="clip-label"><span class="fill">"Good Buy"</span></p>
+      <p class="clip-meta"><span class="fill">Bar 404, Denver — Sept 2026 — approx. 100 - 150 people</span></p>
       <input type="checkbox" id="c1" class="swap" />
       <div class="players">
         {% comment %} PRIMARY: unlisted YouTube. Replace YT_VIDEO_ID. {% endcomment %}
         <div class="video-frame primary">
-          <iframe src="https://www.youtube-nocookie.com/embed/YT_VIDEO_ID?rel=0"
+          <iframe src="https://www.youtube-nocookie.com/embed/UMXW5-OCkj0?rel=0"
             title="[BAND NAME] live — Song Title (YouTube)" loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin"
             allow="encrypted-media; picture-in-picture; fullscreen"></iframe>
         </div>
         {% comment %} BACKUP: same clip on Google Drive. Replace DRIVE_FILE_ID. {% endcomment %}
         <div class="video-frame backup">
-          <iframe src="https://drive.google.com/file/d/DRIVE_FILE_ID/preview"
-            title="[BAND NAME] live — Song Title (backup player)" loading="lazy"
+          <iframe src="https://drive.google.com/file/d/1YTNrgSiPiljTxoL3fyjL28zjuA1hOcuM/preview"
+            title="Plastic Mystic live — Good Buy (backup player)" loading="lazy"
             allow="autoplay; fullscreen"></iframe>
         </div>
       </div>
@@ -392,20 +394,20 @@
     {% comment %} ---------- CLIP 2 (copy the whole <div class="clip"> to add more; change every
          "c2" to the next number; 3 clips max)  ---------- {% endcomment %}
     <div class="clip">
-      <p class="clip-label"><span class="fill">"Song Title"</span></p>
-      <p class="clip-meta"><span class="fill">Venue, City — Month YYYY — approx. ___ people</span></p>
+      <p class="clip-label"><span class="fill">"Maker"</span></p>
+      <p class="clip-meta"><span class="fill">Hi Dive, Denver — Sept 2026 — approx. 100 - 150 people</span></p>
       <input type="checkbox" id="c2" class="swap" />
       <div class="players">
         {% comment %} PRIMARY: unlisted YouTube. Replace YT_VIDEO_ID. {% endcomment %}
         <div class="video-frame primary">
-          <iframe src="https://www.youtube-nocookie.com/embed/YT_VIDEO_ID?rel=0"
-            title="[BAND NAME] live — Song Title (YouTube)" loading="lazy"
+          <iframe src="https://www.youtube-nocookie.com/embed/zdWACF0Vg6E?rel=0"
+            title="Plastic Mystic live — Maker (YouTube)" loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin"
             allow="encrypted-media; picture-in-picture; fullscreen"></iframe>
         </div>
         {% comment %} BACKUP: same clip on Google Drive. Replace DRIVE_FILE_ID. {% endcomment %}
         <div class="video-frame backup">
-          <iframe src="https://drive.google.com/file/d/DRIVE_FILE_ID/preview"
+          <iframe src="https://drive.google.com/file/d/1Rz43QQJEYZIQZKVy5wRyeWWkvLbuqswC/preview"
             title="[BAND NAME] live — Song Title (backup player)" loading="lazy"
             allow="autoplay; fullscreen"></iframe>
         </div>
